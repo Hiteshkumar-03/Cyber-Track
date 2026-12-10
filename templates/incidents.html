@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTrack – Incident Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CyberTrack – Incident Reporting &amp; Management</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('report') }}">Report Incident</a>
+            <a href="{{ url_for('manage') }}" class="active">Manage Incidents</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>CyberTrack – Incident Management System</h2>
+        <p class="subtitle">Manage and track reported cybersecurity incidents</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="summary-bar">
+            <span><strong>Total Incidents:</strong> {{ total }}</span>
+            <span><strong>Pending:</strong> {{ pending }}</span>
+            <span><strong>Investigating:</strong> {{ investigating }}</span>
+            <span><strong>Resolved:</strong> {{ resolved }}</span>
+        </div>
+
+        <div class="table-card">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search by Incident ID, Category, Severity, or Source IP...">
+            <table id="incidentTable">
+                <thead>
+                    <tr>
+                        <th>Incident ID</th>
+                        <th>Timestamp (UTC)</th>
+                        <th>Category</th>
+                        <th>Severity</th>
+                        <th>Source IP</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inc in incidents %}
+                    <tr>
+                        <td><strong>{{ inc['incident_id'] }}</strong></td>
+                        <td>{{ inc['timestamp'] }}</td>
+                        <td>{{ inc['category'] }}</td>
+                        <td><span class="pill sev-{{ inc['severity']|lower }}">{{ inc['severity'] }}</span></td>
+                        <td>{{ inc['source_ip'] }}</td>
+                        <td>{{ inc['description'] }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_status', incident_id=inc['incident_id']) }}" class="inline-form">
+                                <select name="status">
+                                    {% for st in statuses %}
+                                    <option value="{{ st }}" {% if inc['status'] == st %}selected{% endif %}>{{ st }}</option>
+                                    {% endfor %}
+                                </select>
+                        </td>
+                        <td>
+                                <button type="submit" class="btn btn-sm">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align:center;">No incidents reported yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
