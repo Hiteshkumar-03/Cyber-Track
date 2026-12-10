@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTrack – Smart Governance Incident Reporting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CyberTrack – Incident Reporting &amp; Management</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="active">Home</a>
+            <a href="{{ url_for('report') }}">Report Incident</a>
+            <a href="{{ url_for('manage') }}">Manage Incidents</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero-card">
+            <span class="badge">SIH – Smart Governance</span>
+            <h1>CyberTrack Security Operations Portal</h1>
+            <p>
+                Centralized cybersecurity incident reporting integrated with SQLite storage and
+                Splunk Enterprise SIEM log monitoring.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('report') }}" class="btn btn-primary">+ Report New Incident</a>
+                <a href="{{ url_for('manage') }}" class="btn btn-secondary">View &amp; Manage Incidents</a>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Incidents</h3>
+                <p class="stat-num">{{ total }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p class="stat-num text-warn">{{ pending }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Investigating</h3>
+                <p class="stat-num text-info">{{ investigating }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p class="stat-num text-ok">{{ resolved }}</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
